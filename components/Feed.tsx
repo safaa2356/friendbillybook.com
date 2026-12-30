@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { supabase } from "@/lib/supabase";
+import { supabase } from "../lib/supabase";
 
 interface Post {
   id: string;
@@ -12,21 +12,23 @@ interface Post {
   };
 }
 
-export default function Feed({ refreshTrigger }: { refreshTrigger: number }) {
+export default function Feed({ refreshTrigger }: { refreshTrigger?: number }) {
   const [posts, setPosts] = useState<Post[]>([]);
 
   useEffect(() => {
     async function fetchPosts() {
       const { data } = await supabase
         .from("posts")
-        .select(`
+        .select(
+          `
           id,
           content,
           created_at,
           profiles (
             username
           )
-        `)
+        `
+        )
         .order("created_at", { ascending: false });
 
       if (data) {
@@ -40,11 +42,13 @@ export default function Feed({ refreshTrigger }: { refreshTrigger: number }) {
   return (
     <div className="space-y-4">
       {posts.map((post) => (
-        <div key={post.id} className="rounded-lg border bg-white p-4 shadow-sm">
-          <p className="font-semibold">{post.profiles?.username || "Someone"}</p>
-          <p className="mt-1 text-gray-700">{post.content}</p>
+        <div key={post.id} className="p-4 bg-white rounded-lg shadow">
+          <p className="text-sm font-semibold text-gray-900">
+            {post.profiles?.username || "Anonymous"}
+          </p>
+          <p className="mt-1 text-base text-gray-800">{post.content}</p>
           <p className="mt-2 text-xs text-gray-400">
-            {new Date(post.created_at).toLocaleDateString()}
+            {new Date(post.created_at).toLocaleString()}
           </p>
         </div>
       ))}
