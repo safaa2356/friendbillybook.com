@@ -1,15 +1,22 @@
+"use client";
+
+import { useState } from "react";
 import Header from "@/components/Header";
 import Sidebar from "@/components/Sidebar";
+import CreatePost from "@/components/CreatePost";
+import Feed from "@/components/Feed";
 
 export default function HomePage() {
+  const [refreshTrigger, setRefreshTrigger] = useState(0);
+
   return (
     <div className="min-h-screen bg-gray-50">
       <Header />
       <div className="mx-auto flex max-w-7xl pt-4">
-        <Sidebar />
+        <Sidebar className="hidden md:block" />
         <main className="flex-1 p-4">
-          <h1 className="text-2xl font-bold">Home Feed</h1>
-          <p className="mt-2 text-gray-500">Posts will appear here.</p>
+          <CreatePost onPostCreated={() => setRefreshTrigger((prev) => prev + 1)} />
+          <Feed refreshTrigger={refreshTrigger} />
         </main>
       </div>
     </div>
