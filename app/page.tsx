@@ -1,10 +1,10 @@
 "use client";
 
 import { useState } from "react";
-import Header from "@/components/Header";
-import Sidebar from "@/components/Sidebar";
-import CreatePost from "@/components/CreatePost";
-import Feed from "@/components/Feed";
+import Header from "../components/Header";
+import Sidebar from "../components/Sidebar";
+import CreatePost from "../components/CreatePost";
+import Feed from "../components/Feed";
 
 export default function HomePage() {
   const [refreshTrigger, setRefreshTrigger] = useState(0);
